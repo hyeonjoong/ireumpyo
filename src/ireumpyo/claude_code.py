@@ -7,6 +7,7 @@ import os
 import re
 import shlex
 import shutil
+import sqlite3
 import sys
 from pathlib import Path
 
@@ -75,8 +76,14 @@ def _out(text: str) -> None:
 
 def hook(words: str = "english") -> int:
     try:
-        out = handle(_stdin(), Registry(), words)
+        d = _stdin()
+    except (ValueError, RecursionError):  # empty, broken or not UTF-8: nothing that the person could act on
+        return 0
+    try:
+        out = handle(d, Registry(), words)
     except Exception as e:  # a missing name must never stop a session. Exit code 1 shows the message and goes on.
+        if isinstance(e.__cause__ if isinstance(e, NameTagError) else e, (OSError, sqlite3.Error)):
+            return 0  # the roll cannot be used, as with a read-only home. "ireumpyo who" says why, not every event
         print(f"ireumpyo hook failed: {type(e).__name__}: {e}", file=sys.stderr)
         return 1
     if out:

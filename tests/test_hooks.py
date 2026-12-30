@@ -1,6 +1,7 @@
 import asyncio
 import io
 import json
+import os
 import re
 import shlex
 import sqlite3
@@ -62,7 +63,8 @@ def test_env_file_statusline_and_broken_input(monkeypatch, tmp_path, capfdbinary
     for bad in ("", "[1]", "{"):
         feed(monkeypatch, bad)
         assert main(["statusline"]) == 0
-    feed(monkeypatch, "{")
+    monkeypatch.setattr(cc, "handle", lambda *a: 1 / 0)
+    feed(monkeypatch, "{}")
     assert main(["hook"]) == 1
     assert b"ireumpyo hook failed" in capfdbinary.readouterr().err
 
@@ -377,3 +379,37 @@ def test_mcp():
     assert [a["name"] for a in use("who_is_here")["agents"]] == [me["name"]]
     assert use("call_agent", name=me["hangul"])["exact"] is True
     assert use("call_agent", name="Zzyzx")["found"] is False
+
+
+def run_hook(given, **env):
+    r = subprocess.run([sys.executable, "-m", "ireumpyo", "hook"], input=given, capture_output=True, timeout=60, env=os.environ | env)
+    return r.returncode, r.stdout, r.stderr
+
+
+@pytest.mark.parametrize("given", [b"", b'{"session_id": "a"', b'{"session_id": "\xff\xfe"}'], ids=["empty", "broken", "not UTF-8"])
+def test_hook_says_nothing_about_input_it_cannot_read(given):
+    assert run_hook(given) == (0, b"", b"")
+
+
+@pytest.mark.skipif(sys.platform == "win32" or getattr(os, "geteuid", lambda: 1)() == 0, reason="chmod does not stop this user")
+@pytest.mark.parametrize("roll", [False, True], ids=["no roll", "old roll"])
+@pytest.mark.parametrize("event", cc.EVENTS)
+def test_hook_says_nothing_when_home_is_read_only(tmp_path, monkeypatch, event, roll):
+    monkeypatch.delenv("IREUMPYO_HOME")
+    monkeypatch.delenv("XDG_STATE_HOME", raising=False)
+    home = tmp_path / "home"
+    folder = home / ".local" / "state" / "ireumpyo"
+    home.mkdir()
+    if roll:
+        Registry(folder, now=lambda: 1.0).join("ab12cd34")
+        Registry(folder, now=lambda: 1.0).join("ab12cd34/agent-1")
+        (folder / "names.db").chmod(0o400)
+        folder.chmod(0o500)
+    home.chmod(0o500)
+    given = json.dumps({"hook_event_name": event, "session_id": "ab12cd34", "agent_id": "agent-1" if event.startswith("Subagent") else ""}).encode()
+    try:
+        assert run_hook(given, HOME=str(home)) == (0, b"", b"")
+    finally:
+        home.chmod(0o700)
+        if roll:
+            folder.chmod(0o700)
