@@ -1,7 +1,9 @@
 import asyncio
 import io
 import json
+import re
 import shlex
+import sqlite3
 import subprocess
 import sys
 
@@ -313,14 +315,50 @@ def test_commands(tmp_path, monkeypatch, capsys):
     assert a.name in (tmp_path / "card.svg").read_text(encoding="utf-8")
     assert run("call", "Zzyzx")[0] == 1
     assert run("compare", "Mina", "Nina")[1] == "Mina and Nina: likeness 0.93 of 1. Too close to work at the same time.\n"
-    assert run("compare", "하늘", "Bada")[1].startswith("Haneul (하늘, sky) and Bada (바다, sea): likeness 0.")
+    assert run("compare", "구름", "Bada")[1].startswith("Gureum (구름, cloud) and Bada (바다, sea): likeness 0.")
+    # Boram is not on the list any more. One vowel of five sounds differs by 0.3: 1 - 0.3/5.
+    assert run("compare", "바람", "보람")[1].startswith("Baram (바람, wind) and Boram (보람): likeness 0.94 of 1. Too close")
     assert run("compare", "1", "2")[0] == 1
     assert run("name", "--not-like", "123")[0] == 1
-    assert run("name", "--not-like", "하늘", "--list", "korean")[1][0] != "H"
+    assert run("name", "--not-like", "하양", "--list", "korean")[1][0] != "H"
     names = run("name", "-n", "5", "--key", "k", "--not-like", "Mina")[1].splitlines()
     assert len({n[0] for n in [*names, "Mina"]}) == 6
     assert run("simulate", "--agents", "1")[0] == 1
     assert run("doing", "x")[0] == 1
+
+
+def test_a_picture_never_replaces_a_file(tmp_path, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)
+    a = Registry().join("s1")[0]
+    (tmp_path / "card.svg").write_text("mine", encoding="utf-8")
+    assert main(["call", a.name, "--svg", "card.svg"]) == 1
+    assert capsys.readouterr().err == "Error: card.svg exists already and was not changed. Choose another file.\n"
+    assert (tmp_path / "card.svg").read_text(encoding="utf-8") == "mine"
+
+
+def test_a_name_list_that_cannot_be_written_gives_a_message(monkeypatch, capsys):
+    monkeypatch.setenv("IREUMPYO_SESSION", Registry().join("s1")[0].session)
+
+    def locked(self, agent, text):
+        raise sqlite3.OperationalError("attempt to write a readonly database")
+
+    monkeypatch.setattr(Registry, "set_doing", locked)
+    assert main(["doing", "prices"]) == 1
+    err = capsys.readouterr().err
+    assert err.startswith("Error: Cannot use the name list ") and err.endswith("names.db: attempt to write a readonly database\n")
+
+
+def test_log_with_signatures_switched_on(repo):
+    key = repo.parent / "key"
+    try:
+        subprocess.run(["ssh-keygen", "-q", "-t", "ed25519", "-N", "", "-f", str(key)], check=True, capture_output=True, timeout=30)
+        for k, v in {"gpg.format": "ssh", "user.signingkey": key.as_posix() + ".pub", "log.showSignature": "true"}.items():
+            commits.git("config", k, v, cwd=repo)
+        commits.git("commit", "-q", "-S", "--allow-empty", "-m", "signed\n\nAgent: Baram (session ab12)", cwd=repo)
+    except (OSError, subprocess.SubprocessError, NameTagError):
+        pytest.skip("this computer cannot sign commits with ssh")
+    newest = commits.log(repo)[0]
+    assert re.fullmatch("[0-9a-f]{7,}", newest["commit"]) and newest["agents"] == ["Baram (session ab12)"]
 
 
 def test_mcp():

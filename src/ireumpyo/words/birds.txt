@@ -1,9 +1,7 @@
 # English names: birds.
 avocet
-bittern
 bluebird
 bunting
-canary
 chickadee
 condor
 cormorant
@@ -34,8 +32,6 @@ lapwing
 linnet
 magpie
 mallard
-martin
-merlin
 nuthatch
 oriole
 osprey
@@ -45,7 +41,6 @@ parrot
 partridge
 pelican
 penguin
-petrel
 pheasant
 pipit
 plover
@@ -53,7 +48,6 @@ puffin
 quail
 raven
 redstart
-robin
 sandpiper
 shrike
 siskin
@@ -62,7 +56,6 @@ snipe
 sparrow
 starling
 stork
-swallow
 tanager
 teal
 tern

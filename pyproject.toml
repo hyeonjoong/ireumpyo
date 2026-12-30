@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "ireumpyo"
-version = "0.1.0"
+version = "0.1.1"
 description = "Names for AI agent sessions that people can say, remember and tell apart, and a roll of who did what."
 readme = "README.md"
 license = "MIT"

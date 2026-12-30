@@ -1,26 +1,26 @@
 english, 1000 teams per row. Share of teams with at least one such pair.
 
 agents  names     too close same letter same Soundex nearest pair letter pairs
-     4  random        11.6%       26.5%         0.4%         0.47         0.16
-     4  ireumpyo       0.0%        0.0%         0.0%         0.27         0.06
-     8  random        40.6%       78.5%         2.2%         0.58         0.30
-     8  ireumpyo       0.0%        0.0%         0.0%         0.36         0.17
-    12  random        71.1%       97.8%         4.3%         0.64         0.37
-    12  ireumpyo       0.0%        0.0%         0.0%         0.40         0.21
-    16  random        89.2%      100.0%         9.0%         0.68         0.42
-    16  ireumpyo       0.0%        0.0%         0.0%         0.42         0.25
+     4  random        10.7%       29.2%         0.3%         0.47         0.17
+     4  ireumpyo       0.0%        0.0%         0.0%         0.26         0.06
+     8  random        44.1%       80.8%         1.9%         0.59         0.31
+     8  ireumpyo       0.0%        0.0%         0.0%         0.35         0.17
+    12  random        71.0%       98.6%         4.7%         0.64         0.37
+    12  ireumpyo       0.0%        0.0%         0.0%         0.39         0.22
+    16  random        88.4%       99.9%         6.7%         0.67         0.42
+    16  ireumpyo       0.0%        0.0%         0.0%         0.42         0.26
 
 korean, 1000 teams per row. Share of teams with at least one such pair.
 
 agents  names     too close same letter same Soundex nearest pair letter pairs
-     4  random        20.0%       41.7%         0.7%         0.52         0.25
+     4  random        15.9%       42.3%         0.2%         0.51         0.25
      4  ireumpyo       0.0%        0.0%         0.0%         0.31         0.13
-     8  random        61.7%       95.2%         3.9%         0.63         0.40
-     8  ireumpyo       0.0%        0.0%         0.0%         0.40         0.26
-    12  random        89.7%       99.8%        10.2%         0.69         0.48
+     8  random        57.0%       94.7%         2.7%         0.62         0.39
+     8  ireumpyo       0.0%        0.0%         0.0%         0.40         0.25
+    12  random        86.8%       99.9%         8.4%         0.67         0.46
     12  ireumpyo       0.0%        0.0%         0.0%         0.44         0.32
-    16  random        98.0%      100.0%        17.3%         0.73         0.54
-    16  ireumpyo       0.0%        0.0%         0.0%         0.47         0.35
+    16  random        96.7%      100.0%        12.1%         0.70         0.51
+    16  ireumpyo       0.0%        0.0%         0.0%         0.48         0.36
 
 too close: likeness of 0.6 or more by the measure that ireumpyo itself uses, so it is expected to win there.
 same Soundex: the code starts with the first letter, and ireumpyo avoids equal first letters, so 0 follows from that.

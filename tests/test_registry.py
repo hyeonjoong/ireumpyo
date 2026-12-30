@@ -63,6 +63,15 @@ def test_working_ends_with_the_session_and_after_two_days(tmp_path):
     assert reg.agents() == [] and len(reg.agents(everyone=True)) == 4
 
 
+def test_a_status_line_drawn_while_the_session_ends_does_not_bring_it_back(tmp_path):
+    reg = Registry(tmp_path)
+    before = reg.join("s1")[0]
+    reg.end("s1")
+    reg.get = lambda session: before  # what the status line read just before the end
+    reg.touch("s1", title="late", revive=False)
+    assert reg.agents() == []
+
+
 def test_control_characters_in_a_folder_name_do_not_break_the_card(tmp_path):
     a = Registry(tmp_path).join("s1", "/x/odd\x1b\nname")[0]
     assert a.project_name == "odd name"
@@ -81,7 +90,7 @@ def test_call_and_doing(tmp_path):
 
 def test_every_name_has_its_own_face():
     names = {n.text for words in LISTS for n in load(words)}
-    assert len({card.face(n) for n in names}) == len(names) > 900
+    assert len({card.face(n) for n in names}) == len(names) > 700
     assert card.face("Haneul") == card.face("haneul")
     assert re.fullmatch(r"\(.{3}\)", card.tiny("Haneul"))
 

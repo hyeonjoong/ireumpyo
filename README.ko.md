@@ -25,20 +25,20 @@ $ ireumpyo who
 NAME             ROLE           PROJECT  SESSION  SEEN  DOING
 Iyagi    이야기  writer         paper    5b20     now   second draft of the methods
 Mangchi  망치    code-reviewer  shop     c47d     now   reading the price rounding change
-Ttaksae  딱새    tester         shop     90fe     now
+Tomni    톱니    tester         shop     90fe     now
 Yeoul    여울                   shop     ab12     now
 ```
 
-- `ireumpyo call 망치`: 이름으로 찾아 이름표를 보여 줍니다. 철자가 조금 틀려도 찾습니다. `--svg 파일`로 그림을 저장합니다.
-- `ireumpyo trailer on`: 이 저장소의 커밋 메시지 끝에 `Agent: Haneul (session ab12)` 같은 줄을 넣습니다. 켜기 전에는 넣지 않고, 사람이 한 커밋에는 붙지 않습니다.
+- `ireumpyo call 망치`: 이름으로 찾아 이름표를 보여 줍니다. 철자가 조금 틀려도 찾습니다. `--svg 파일`로 그림을 새 파일에 저장합니다.
+- `ireumpyo trailer on`: 이 저장소의 커밋 메시지 끝에 `Agent: Baram (session ab12)` 같은 줄을 넣습니다. 켜기 전에는 넣지 않고, 사람이 한 커밋에는 붙지 않습니다.
 - `ireumpyo log`: 어느 에이전트가 어느 커밋을 했는지 보여 줍니다.
 - `ireumpyo compare 바람 보람`: 두 이름이 얼마나 헷갈리는지 봅니다.
 
 ## 이름을 고르는 방법
 
-한국어 387개, 영어 376개와 새, 강, 악기 목록이 있습니다. 지금 쓰는 이름들과 철자, 소리, 첫 글자를 비교해 먼 것을 고릅니다. 같은 세션은 다시 열어도 같은 이름이고, 다른 세션은 14일이 지나야 그 이름을 받습니다(분명히 다른 이름이 남아 있지 않을 때는 예외).
+한국어 304개, 영어 310개와 새, 강, 악기 목록이 있습니다. 지금 쓰는 이름들과 철자, 소리, 첫 글자를 비교해 먼 것을 고릅니다. 같은 세션은 다시 열어도 같은 이름이고, 다른 세션은 14일이 지나야 그 이름을 받습니다(분명히 다른 이름이 남아 있지 않을 때는 예외).
 
-에이전트 8명으로 1000번 모의한 결과, 한국어 목록에서 무작위로 뽑으면 61.7%의 팀에 너무 비슷한 쌍이 있었고 ireumpyo는 0%였습니다. 이 기준은 고를 때 쓰는 기준과 같으므로 당연히 유리합니다. 고를 때 쓰지 않는 척도인 글자쌍 유사도(팀에서 가장 비슷한 쌍의 평균, 0에서 1)는 0.40과 0.26이었습니다. 같은 결과를 보려면 `ireumpyo simulate --list korean --agents 4 8 12 16 --rounds 1000`을 실행합니다.
+에이전트 8명으로 1000번 모의한 결과, 한국어 목록에서 무작위로 뽑으면 57.0%의 팀에 너무 비슷한 쌍이 있었고 ireumpyo는 0%였습니다. 이 기준은 고를 때 쓰는 기준과 같으므로 당연히 유리합니다. 고를 때 쓰지 않는 척도인 글자쌍 유사도(팀에서 가장 비슷한 쌍의 평균, 0에서 1)는 0.39와 0.25였습니다. 같은 결과를 보려면 `ireumpyo simulate --list korean --agents 4 8 12 16 --rounds 1000`을 실행합니다.
 
 ## 한계
 

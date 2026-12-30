@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sqlite3
 import sys
 import time
 from pathlib import Path
@@ -12,6 +13,7 @@ from .card import svg_card, text_card, width
 from .names import LISTS, TOO_CLOSE, Name, blocked, choose, closeness, load
 from .registry import Agent, Registry, this_session
 from .simulate import table
+from .sounds import is_hangul, romanize
 
 
 def parser() -> argparse.ArgumentParser:
@@ -78,6 +80,9 @@ def main(argv=None) -> int:
         return run(a)
     except (NameTagError, OSError) as e:
         print(f"Error: {e}", file=sys.stderr)
+        return 1
+    except sqlite3.Error as e:  # locked for long, or read-only, as in a sandbox
+        print(f"Error: Cannot use the name list {Registry().file}: {e}", file=sys.stderr)
         return 1
 
 
@@ -163,6 +168,8 @@ def who(reg: Registry, everyone: bool, as_json: bool) -> None:
 
 
 def call(reg: Registry, text: str, svg: Path | None) -> int:
+    if svg and svg.exists():
+        raise NameTagError(f"{svg} exists already and was not changed. Choose another file.")
     found = reg.call(text)
     if not found:
         print(f"Nobody on the roll has a name like {text}. See: ireumpyo who --all", file=sys.stderr)
@@ -181,13 +188,15 @@ def call(reg: Registry, text: str, svg: Path | None) -> int:
 
 
 def known(text: str) -> Name:
-    """The name from a list if it is there, or the text as an English name."""
+    """The name from a list if it is there. Otherwise Hangul is read as Korean and anything else as an English name."""
     for words in LISTS:
         for n in load(words):
             if text.lower() in (n.text.lower(), n.hangul or None):
                 return n
+    if is_hangul(text):
+        return Name(romanize(text).capitalize(), text)
     if not Name(text).sound:
-        raise NameTagError(f"{text} cannot be compared. A name needs Latin letters, or must be a Hangul name from the list.")
+        raise NameTagError(f"{text} cannot be compared. A name needs Latin letters or Hangul.")
     return Name(text)
 
 
@@ -209,7 +218,7 @@ def trailer(action: str, rest: list[str]) -> int:
         commits.add_trailer(Path(rest[0]))
     elif action == "on":
         f, new = commits.turn_on(Path())
-        print(f"Commits made by named agents now end with a line such as: Agent: Haneul (session ab12)\nHook: {f}" if new else f"Already on in {f}")
+        print(f"Commits made by named agents now end with a line such as: Agent: Baram (session ab12)\nHook: {f}" if new else f"Already on in {f}")
     else:
         print("Commit messages are left alone again. Old commits keep their line." if commits.turn_off(Path()) else "It was not on here.")
     return 0

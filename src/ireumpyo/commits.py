@@ -115,7 +115,7 @@ def log(repo: Path, name: str = "", limit: int = 200) -> list[dict]:
     """Commits with their agents, newest first. Commits without the trailer have an empty list."""
     fields = "%h%x1f%ad%x1f%s%x1f%(trailers:key=Agent,valueonly,separator=%x1e)"
     out = []
-    for row in git("log", f"-n{limit}", "-z", "--date=short", f"--format={fields}", cwd=repo).split("\0"):
+    for row in git("log", "--no-show-signature", f"-n{limit}", "-z", "--date=short", f"--format={fields}", cwd=repo).split("\0"):
         if row.strip():
             commit, date, subject, agents = row.strip("\n").split("\x1f")
             who = [x.strip() for x in agents.split("\x1e") if x.strip()]

@@ -1,4 +1,5 @@
 import re
+from itertools import combinations
 from pathlib import Path
 
 import pytest
@@ -11,13 +12,19 @@ from ireumpyo.simulate import bigrams, simulate, soundex, table
 @pytest.mark.parametrize("words", LISTS)
 def test_lists_keep_the_rules(words):
     names = load(words)
-    assert len(names) >= (300 if words in ("english", "korean") else 50)
+    assert len(names) >= (300 if words in ("english", "korean") else 40)
     assert len({n.text for n in names}) == len({n.sound for n in names}) == len(names), "two names look or sound the same"
     for n in names:
         assert re.fullmatch(r"[A-Z][a-z]{2,9}", n.text), n
         assert not blocked(n.text), n
         if words == "korean":
             assert re.fullmatch("[가-힣]{2,3}", n.hangul) and n.meaning, n
+
+
+@pytest.mark.parametrize("words", LISTS)
+def test_no_two_names_in_a_list_are_easily_misheard(words):
+    # Alder and Elder 0.94, Baram and Boram 0.94 were on the lists of 0.1.0. They never worked together, but people remember yesterday's names too.
+    assert max((closeness(a, b), a.text, b.text) for a, b in combinations(load(words), 2)) < (0.9, "", "")
 
 
 def test_role_names_exist():
@@ -35,7 +42,9 @@ def test_screening():
     assert blocked("Main") == "a common word in agent work"
     assert blocked("Bastardo") == "contains a bad word"
     assert blocked("Niger") == blocked("Ondal") == "a word with a second meaning"
-    assert blocked("Bassoon") == blocked("Haneul") == ""
+    assert blocked("Hazel") == blocked("Haneul") == "a person's name"
+    assert blocked("Galaxy") == "a product name" and blocked("Bueongi") == blocked("Jamjari") == "a word with a second meaning"
+    assert blocked("Bassoon") == blocked("Baram") == ""
 
 
 def test_same_key_same_name_and_never_a_close_one():
@@ -85,9 +94,9 @@ def test_role():
 
 def test_find():
     names = list(load("korean"))
-    assert [n.text for _, n in find("하늘", names)] == ["Haneul"]
-    assert [n.text for _, n in find("HANEUL", names)] == ["Haneul"]
-    assert find("Haneol", names)[0][1].text == "Haneul"
+    assert [n.text for _, n in find("바람", names)] == ["Baram"]
+    assert [n.text for _, n in find("BARAM", names)] == ["Baram"]
+    assert find("Mangchy", names)[0][1].text == "Mangchi"
     assert find("zzyzx", names) == [] and find("???", names) == [] and find("", names) == []
 
 

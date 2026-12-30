@@ -136,7 +136,8 @@ class Registry:
         title, model = one_line(title) or a.title, one_line(model, 60) or a.model
         if self.now() - a.seen > 30 or a.ended is not None or (title, model) != (a.title, a.model):
             with closing(self._open()) as db:
-                db.execute("UPDATE agents SET seen = ?, ended = NULL, title = ?, model = ? WHERE session = ?", (self.now(), title, model, session))
+                db.execute("UPDATE agents SET seen = ?, ended = NULL, title = ?, model = ? WHERE session = ? AND (ended IS NULL OR ?)",
+                           (self.now(), title, model, session, revive))  # fmt: skip
         return a
 
     def end(self, session: str) -> None:

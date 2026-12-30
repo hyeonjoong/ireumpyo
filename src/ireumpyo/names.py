@@ -19,18 +19,26 @@ PRODUCTS = set("""claude opus sonnet haiku fable mythos anthropic gemini gemma b
 bixby windsurf aider cline cody jules manus qwen kimi deepseek perplexity falcon phi nova titan docker podman kafka spark hadoop oracle sora redis
 postgres mongo sentry slack notion linear jira asana discord zoom teams figma canva github gitlab chrome safari firefox opera brave edge
 windows ubuntu debian fedora arch vercel netlify heroku azure amazon
-atlas comet cascade jasper husky eclipse iceberg ripple flax ember jasmine mercury""".split())
+atlas comet cascade jasper husky eclipse iceberg ripple flax ember jasmine mercury
+delta domino fossil galaxy goose gopher jaguar kayak lotus mango paddle pocket rocket sage sequoia zenith zephyr avon""".split())
 COMMANDS = set("""git cat find make rake sed awk grep node ruby rust go swift python perl bash dash fish nano vim emacs yarn bun deno npm pip cargo
 brew curl top kill sort cut tail head less more date time test echo env touch wait watch screen join split paste yes who call ruff black flask django
 rails react vue svelte ant maven gradle nest puma unicorn celery jest mocha cypress selenium pandas julia scala java kotlin elixir bison""".split())
 CONFUSING = set("""agent user admin root main master branch commit merge push pull tag null none true false error warning delete remove stop start
-yes no ok all any other me you human person system assistant server client kernel engine window button border widget stream""".split())
+yes no ok all any other me you human person system assistant server client kernel engine window button border widget stream water canary""".split())
 BAD = set("""ass arse bastard bitch cock crap cum damn dick fag fuck hell hoe jap jerk nazi piss poop porn pussy rape sex shit slut tit turd twat wank whore
 slave cancer corpse gimp cripple moron idiot dummy booger boner bugger bollocks butt
 byeongsin gaesaekki jiral jonna michin ssibal shibal nom nyeon jaji boji ttongkko ttong""".split())
-# Fine words that also have a rude, political or sad meaning, or are the name of a well-known person or a deity.
+# Words that are first heard as a given name. "Hazel changed this file" must not sound like a colleague.
+PEOPLE = set("""amber autumn basil brook daisy ginger hazel iris ivory ivy juniper laurel lily myrtle olive poppy river robin rosemary rowan scarlet sienna violet
+willow martin merlin viola clyde fraser hudson lena mackenzie murray shannon haneul iseul boram seulgi narae areum hanbyeol saetbyeol saebyeol bora
+dasom garam raon gaon danbi saebom hanul hanui sarang""".split())
+# Fine words that also have a rude, political or sad meaning, sound like such a word, or are the name of a well-known person or a deity.
 SECOND = set("""cougar beaver cotton raccoon satin hemlock donkey weasel jackal tornado hollow organ cuckoo bulbul krishna jordan niger kama snake
-columbia potomac dongmu mireu haechan ondal dwiju norigae neulbom maemi subak bakwi bakkkot""".split())
+columbia potomac dongmu mireu haechan ondal dwiju norigae neulbom maemi subak bakwi bakkkot
+kitten lemon melon shadow yellow swallow congo dnieper marne lyre oder volga neva thyme cymbal ppalgang parang nuri hannuri bueongi sokuri hwaetbul
+hobak myeolchi ssaragi ungdeongi kkamagwi byeorang meokgureum sojjeoksae halmikkot halmisae ppeokkugi neoguri yeou ssogari songsari ttaksae ipsae jebi
+jamjari bandal ttukbaegi chima buchae baeung""".split())
 
 
 @dataclass(frozen=True)
@@ -54,7 +62,7 @@ def blocked(word: str) -> str:
     """Why a word cannot be a name, or an empty string."""
     w = word.lower()
     for words, why in ((PRODUCTS, "a product name"), (COMMANDS, "a command or tool"), (CONFUSING, "a common word in agent work"), (BAD, "a bad word"),
-                       (SECOND, "a word with a second meaning")):
+                       (PEOPLE, "a person's name"), (SECOND, "a word with a second meaning")):
         if w in words:
             return why
     if any(b in w for b in BAD if len(b) > 4):
@@ -86,15 +94,15 @@ def same_start(a: Name, b: Name) -> bool:
 
 # What the role mentions, and names that go with it. A name is only taken from here if it is in the chosen list and far enough from the others.
 ROLES = {
-    ("review", "critic", "audit", "검토", "리뷰"): "Lynx Hawthorn Kestrel Eagle Quill Osprey Heron Owl Clarinet Dotbogi Dalmuri Bueongi Doksuri Haetsal",
-    ("test", "qa", "verify", "검증", "시험", "테스트"): "Beetle Magnet Badger Pickle Thimble Quail Wren Cricket Triangle Baneul Gaemi Maetdol Ttaksae Tomni",
-    ("doc", "write", "edit", "문서", "글"): "Quill Lantern Ribbon Papaya Quilt Myrtle Lark Linnet Lyre Geulssi Geurwol Byeoru Meongmul Iyagi Jongi",
-    ("research", "explore", "search", "조사", "탐색", "연구"): "Voyage Horizon Otter Beacon Tern Gireogi Giljabi Saetbyeol Naru",
-    ("build", "code", "develop", "implement", "개발", "구현"): "Cabin Hammock Timber Granite Copper Marimba Mangchi Beteul Dokki Jaenggi Mulle",
-    ("design", "front", "ui", "디자인", "화면"): "Mosaic Velvet Prism Indigo Doodle Kingfisher Viola Munui Geurim Maedeup Nubi",
-    ("data", "analy", "데이터", "분석"): "Pebble Orchard Lattice Galaxy Starling Marimba Guseul Mulgyeol Jagal Joyakdol Morae",
-    ("secur", "guard", "보안"): "Castle Juniper Locket Thistle Goshawk Bitjang Ultari Doldam Seomdol",
-    ("plan", "lead", "manage", "기획", "조율"): "Delta Summit Orbit Crane Carillon Maru Durumi Nadeuri Dure Byeoljari",
+    ("review", "critic", "audit", "검토", "리뷰"): "Lynx Hawthorn Kestrel Eagle Quill Osprey Heron Owl Clarinet Dotbogi Dalmuri Olppaemi Doksuri Haetsal",
+    ("test", "qa", "verify", "검증", "시험", "테스트"): "Beetle Magnet Badger Pickle Thimble Quail Wren Cricket Triangle Baneul Gaemi Maetdol Tomni",
+    ("doc", "write", "edit", "문서", "글"): "Quill Lantern Ribbon Papaya Lark Linnet Geulssi Geurwol Byeoru Meongmul Iyagi Jongi",
+    ("research", "explore", "search", "조사", "탐색", "연구"): "Voyage Horizon Otter Beacon Tern Gireogi Giljabi",
+    ("build", "code", "develop", "implement", "개발", "구현"): "Cabin Hammock Timber Granite Copper Marimba Mangchi Beteul Jaenggi Mulle",
+    ("design", "front", "ui", "디자인", "화면"): "Mosaic Velvet Prism Indigo Doodle Kingfisher Munui Maedeup",
+    ("data", "analy", "데이터", "분석"): "Pebble Orchard Lattice Starling Marimba Guseul Mulgyeol Jagal Joyakdol Morae",
+    ("secur", "guard", "보안"): "Castle Locket Thistle Goshawk Bitjang Ultari Doldam Seomdol",
+    ("plan", "lead", "manage", "기획", "조율"): "Summit Orbit Crane Carillon Maru Durumi Nadeuri Dure Byeoljari",
 }  # fmt: skip
 
 

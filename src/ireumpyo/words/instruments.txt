@@ -16,7 +16,6 @@ clarinet
 claves
 cornet
 cowbell
-cymbal
 dulcimer
 euphonium
 fiddle
@@ -33,7 +32,6 @@ kalimba
 kazoo
 koto
 lute
-lyre
 mandolin
 maraca
 marimba
@@ -54,6 +52,5 @@ trombone
 trumpet
 tuba
 ukulele
-viola
 violin
 zither
