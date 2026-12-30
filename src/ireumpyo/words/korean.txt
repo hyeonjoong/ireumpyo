@@ -1,0 +1,388 @@
+# Korean names: mostly native words, one per line, with a short English meaning. Romanization is computed (Revised Romanization).
+하늘 sky
+바다 sea
+구름 cloud
+바람 wind
+나무 tree
+이슬 dew
+노을 sunset glow
+마루 ridge
+가람 river (old word)
+누리 world
+여울 rapids
+샘물 spring water
+별빛 starlight
+달빛 moonlight
+햇살 sunbeam
+햇빛 sunlight
+햇볕 warmth of the sun
+무지개 rainbow
+소나기 rain shower
+이슬비 light drizzle
+가랑비 thin rain
+안개 fog
+서리 frost
+고드름 icicle
+눈꽃 snow on branches
+눈송이 snowflake
+함박눈 large snowflakes
+싸라기 broken rice
+얼음 ice
+물결 wave
+파랑 blue
+노랑 yellow
+빨강 red
+하양 white
+보라 violet
+미리내 milky way
+시냇물 stream
+도랑 ditch stream
+바위 rock
+돌담 stone wall
+조약돌 pebble
+자갈 gravel
+모래 sand
+흙내 smell of earth
+언덕 hill
+고개 mountain pass
+골짜기 valley
+기슭 foot of a hill
+벼랑 cliff
+들판 field
+벌판 plain
+숲길 forest path
+오솔길 narrow path
+지름길 shortcut
+둘레 circumference
+마을 village
+마당 yard
+울타리 fence
+다락 loft
+지붕 roof
+기와 roof tile
+처마 eaves
+아궁이 stove hole
+부뚜막 kitchen range
+가마솥 iron pot
+항아리 jar
+뚝배기 clay pot
+주걱 rice paddle
+숟가락 spoon
+젓가락 chopsticks
+보자기 wrapping cloth
+골무 thimble
+바늘 needle
+실타래 skein
+단추 button
+고무신 rubber shoes
+짚신 straw shoes
+나막신 wooden clogs
+저고리 jacket
+치마 skirt
+버선 padded socks
+댕기 hair ribbon
+비녀 hairpin
+부채 fan
+갓끈 hat string
+도토리 acorn
+밤송이 chestnut burr
+솔방울 pine cone
+소나무 pine tree
+잣나무 nut pine
+참나무 oak
+대나무 bamboo
+싸리 bush clover
+억새 silver grass
+갈대 reed
+잔디 lawn
+이끼 moss
+고사리 bracken
+버섯 mushroom
+민들레 dandelion
+진달래 azalea
+제비꽃 violet flower
+나팔꽃 morning glory
+도라지 bellflower
+할미꽃 pasque flower
+달맞이 watching the moon rise
+패랭이 pink flower
+찔레 wild rose
+꽃잎 petal
+꽃비 falling petals
+새싹 sprout
+떡잎 seed leaf
+잎새 leaf
+가지 branch
+뿌리 root
+열매 fruit
+씨앗 seed
+줄기 stem
+그루 tree stump
+살구 apricot
+머루 wild grape
+다래 hardy kiwi
+오디 mulberry
+딸기 strawberry
+참외 Korean melon
+호박 pumpkin
+마늘 garlic
+부추 chives
+미나리 water parsley
+냉이 shepherd's purse
+달래 wild chive
+보리 barley
+기장 millet
+콩나물 bean sprout
+인절미 bean powder rice cake
+누룽지 scorched rice
+꿀떡 honey rice cake
+까치 magpie
+참새 sparrow
+제비 swallow
+비둘기 dove
+기러기 wild goose
+두루미 crane
+뻐꾸기 cuckoo
+꾀꼬리 oriole
+부엉이 owl
+올빼미 tawny owl
+소쩍새 scops owl
+종달새 skylark
+갈매기 seagull
+오리 duck
+거위 goose
+고니 swan
+황새 stork
+뜸부기 watercock
+메추리 quail
+독수리 eagle
+보라매 young hawk
+토끼 rabbit
+다람쥐 chipmunk
+고라니 water deer
+노루 roe deer
+사슴 deer
+여우 fox
+너구리 raccoon dog
+오소리 badger
+고양이 cat
+강아지 puppy
+망아지 foal
+송아지 calf
+병아리 chick
+두더지 mole
+거북 turtle
+개구리 frog
+두꺼비 toad
+도마뱀 lizard
+올챙이 tadpole
+가재 crayfish
+새우 shrimp
+고래 whale
+돌고래 dolphin
+송사리 killifish
+미꾸리 weather loach
+가물치 snakehead fish
+멸치 anchovy
+가리비 scallop
+나비 butterfly
+잠자리 dragonfly
+꿀벌 honeybee
+개미 ant
+메뚜기 grasshopper
+여치 katydid
+반딧불 firefly light
+풍뎅이 beetle
+달팽이 snail
+거미 spider
+아침 morning
+새벽 dawn
+저녁 evening
+한낮 midday
+해돋이 sunrise
+해거름 sundown
+봄날 spring day
+여름 summer
+가을 autumn
+겨울 winter
+설날 new year's day
+한가위 harvest festival
+보름달 full moon
+샛별 morning star
+꼬리별 comet
+큰곰 great bear
+나래 wing
+날개 wing of a bird
+깃털 feather
+둥지 nest
+노래 song
+가락 melody
+춤사위 dance move
+북소리 drumbeat
+풀피리 grass pipe
+메아리 echo
+휘파람 whistle
+웃음 laughter
+기쁨 joy
+사랑 love
+다솜 love (old word)
+믿음 trust
+보람 worth
+슬기 wisdom
+마음 heart
+꿈결 dreaming
+이야기 story
+글월 letter
+글씨 handwriting
+붓꽃 iris
+먹물 ink
+벼루 inkstone
+종이 paper
+그림 picture
+무늬 pattern
+매듭 knot
+고리 ring
+구슬 bead
+팽이 spinning top
+윷놀이 yut game
+그네 swing
+널뛰기 seesaw jumping
+썰매 sled
+솟대 pole with a bird
+물레 spinning wheel
+맷돌 millstone
+두레 work circle
+두레박 well bucket
+우물 well
+나루 ferry landing
+돛단배 sailboat
+나룻배 ferryboat
+뗏목 raft
+닻줄 anchor rope
+다리 bridge
+수레 cart
+지게 back carrier
+호미 hand hoe
+괭이 hoe
+쟁기 plow
+도끼 axe
+망치 hammer
+톱니 saw tooth
+사다리 ladder
+빗자루 broom
+횃불 torch
+모닥불 campfire
+불씨 ember
+숯불 charcoal fire
+하늬 west wind
+높새 northeast wind
+마파람 south wind
+샛바람 east wind
+갈바람 autumn wind
+회오리 whirlwind
+너울 swell
+물보라 spray
+물안개 water mist
+갯벌 tidal flat
+갯마을 seaside village
+섬돌 stepping stone at a door
+반달 half moon
+바탕 base
+누비 quilting
+모시 ramie cloth
+아름 armful
+온새미 whole
+또바기 always the same
+푸름 greenness
+한울 great sky
+한별 great star
+새별 new star
+새봄 new spring
+단비 welcome rain
+꽃샘 spring cold snap
+잔별 small stars
+윤슬 light on water
+볕뉘 ray through a gap
+나들이 outing
+마실 visit to neighbors
+길잡이 guide
+길손 traveler
+벗님 friend
+여우비 sunshower
+보슬비 drizzle
+봄비 spring rain
+가을비 autumn rain
+눈사람 snowman
+첫눈 first snow
+비탈 slope
+바닷가 seashore
+섬마을 island village
+물길 waterway
+물살 current
+샘터 place by a spring
+웅덩이 puddle
+나이테 tree ring
+우듬지 treetop
+나뭇잎 tree leaf
+솔잎 pine needle
+풀잎 blade of grass
+풀벌레 grass insect
+꽃다발 bouquet
+꽃망울 flower bud
+꽃밭 flower bed
+토끼풀 clover
+질경이 plantain
+씀바귀 bitter lettuce
+메밀 buckwheat
+들깨 perilla seed
+참깨 sesame
+까마귀 crow
+딱새 redstart
+박새 great tit
+동박새 white-eye bird
+파랑새 bluebird
+할미새 wagtail
+베짱이 bush cricket
+하늘소 longhorn beetle
+가오리 ray
+넙치 flatfish
+도다리 plaice
+가자미 flounder
+참돔 sea bream
+꽃게 blue crab
+미더덕 stalked sea squirt
+굴비 dried croaker
+까투리 hen pheasant
+버들치 minnow
+쏘가리 mandarin fish
+댓돌 terrace stone
+시루 steamer
+소쿠리 bamboo basket
+바구니 basket
+키질 winnowing
+다듬이 fulling block
+베틀 loom
+씨줄 weft
+날줄 warp
+실마리 clue
+돌쩌귀 hinge
+빗장 door bar
+돋보기 magnifying glass
+한마당 one big yard
+한누리 whole world (new word)
+해오름 sunrise (new word)
+달무리 halo of the moon
+햇무리 halo of the sun
+별자리 constellation
+땅거미 dusk
+어스름 twilight
+꽃구름 colorful cloud
+먹구름 dark cloud
+새털 bird feather
+마중 going out to meet
+배웅 seeing off
+어울림 harmony
+가온 center (old word)
+라온 joyful (old word)
+살랑 soft breeze
+반짝 twinkle

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 204" width="420" height="204" role="img" aria-label="Mangchi (망치, hammer)">
+<style>.c{fill:#ffffff;stroke:#d0463b}.t{fill:#1c2126}.s{fill:#59636e}text{font-family:system-ui,sans-serif}@media (prefers-color-scheme:dark){.c{fill:#161a1f}.t{fill:#eef1f4}.s{fill:#a3adb8}}</style>
+<rect class="c" x="1" y="1" width="418" height="202" rx="12" stroke-width="2"/>
+<g fill="#d0463b">
+<rect x="36" y="18" width="12" height="12"/>
+<rect x="84" y="18" width="12" height="12"/>
+<rect x="36" y="30" width="12" height="12"/>
+<rect x="60" y="30" width="12" height="12"/>
+<rect x="84" y="30" width="12" height="12"/>
+<rect x="24" y="42" width="12" height="12"/>
+<rect x="96" y="42" width="12" height="12"/>
+<rect x="16" y="66" width="8" height="16"/><rect x="108" y="66" width="8" height="16"/>
+<rect x="24" y="54" width="84" height="60" rx="14"/></g>
+<g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round">
+<path stroke-width="3" d="M45 71l10 6M55 71l-10 6M50 68v12"/>
+<path stroke-width="3" d="M77 71l10 6M87 71l-10 6M82 68v12"/>
+<path d="M62 98h8"/>
+</g>
+<text class="t" x="136" y="44" font-size="26" font-weight="600">Mangchi</text>
+<text class="s" x="136" y="64" font-size="13">망치, hammer</text>
+<text class="s" x="136" y="88" font-size="12">role</text><text class="t" x="196" y="88" font-size="12">code-reviewer</text>
+<text class="s" x="136" y="108" font-size="12">project</text><text class="t" x="196" y="108" font-size="12">shop</text>
+<text class="s" x="136" y="128" font-size="12">session</text><text class="t" x="196" y="128" font-size="12">c47d</text>
+<text class="s" x="136" y="148" font-size="12">model</text><text class="t" x="196" y="148" font-size="12">claude-haiku-4-5</text>
+<text class="s" x="136" y="168" font-size="12">doing</text><text class="t" x="196" y="168" font-size="12">reading the price rounding change</text>
+<text class="s" x="136" y="188" font-size="12">state</text><text class="t" x="196" y="188" font-size="12">working, seen now</text>
+</svg>

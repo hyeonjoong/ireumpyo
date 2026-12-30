@@ -1,0 +1,28 @@
+english, 1000 teams per row. Share of teams with at least one such pair.
+
+agents  names     too close same letter same Soundex nearest pair letter pairs
+     4  random        11.6%       26.5%         0.4%         0.47         0.16
+     4  ireumpyo       0.0%        0.0%         0.0%         0.27         0.06
+     8  random        40.6%       78.5%         2.2%         0.58         0.30
+     8  ireumpyo       0.0%        0.0%         0.0%         0.36         0.17
+    12  random        71.1%       97.8%         4.3%         0.64         0.37
+    12  ireumpyo       0.0%        0.0%         0.0%         0.40         0.21
+    16  random        89.2%      100.0%         9.0%         0.68         0.42
+    16  ireumpyo       0.0%        0.0%         0.0%         0.42         0.25
+
+korean, 1000 teams per row. Share of teams with at least one such pair.
+
+agents  names     too close same letter same Soundex nearest pair letter pairs
+     4  random        20.0%       41.7%         0.7%         0.52         0.25
+     4  ireumpyo       0.0%        0.0%         0.0%         0.31         0.13
+     8  random        61.7%       95.2%         3.9%         0.63         0.40
+     8  ireumpyo       0.0%        0.0%         0.0%         0.40         0.26
+    12  random        89.7%       99.8%        10.2%         0.69         0.48
+    12  ireumpyo       0.0%        0.0%         0.0%         0.44         0.32
+    16  random        98.0%      100.0%        17.3%         0.73         0.54
+    16  ireumpyo       0.0%        0.0%         0.0%         0.47         0.35
+
+too close: likeness of 0.6 or more by the measure that ireumpyo itself uses, so it is expected to win there.
+same Soundex: the code starts with the first letter, and ireumpyo avoids equal first letters, so 0 follows from that.
+letter pairs (Dice) is an outside measure that ireumpyo does not use.
+nearest pair and letter pairs: mean likeness of the most similar pair in a team, 0 to 1.
